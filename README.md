@@ -52,3 +52,8 @@ All take an optional file or directory (default: current file; `NvimSyncDirDiff`
 | `:NvimSyncPush`            | upload the whole project                                                                                |
 | `:NvimSyncRepeat`          | repeat the last of the above                                                                            |
 
+## Similar projects
+
+- [transfer.nvim](https://github.com/coffebar/transfer.nvim)
+- [rsync.nvim](https://github.com/OscarCreator/rsync.nvim)
+
