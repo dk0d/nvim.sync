@@ -74,7 +74,18 @@ end
 local cache = {}
 local function get_config(path)
   local st = vim.uv.fs_stat(path)
-  local key = st and (st.mtime.sec .. "." .. st.mtime.nsec .. ":" .. st.size)
+  -- the trust db's mtime is part of the key so `:trust` invalidates a cached "not trusted"
+  local tr = vim.uv.fs_stat(vim.fn.stdpath("state") .. "/trust")
+  local key = st
+    and (
+      st.mtime.sec
+      .. "."
+      .. st.mtime.nsec
+      .. ":"
+      .. st.size
+      .. "/"
+      .. (tr and tr.mtime.sec .. "." .. tr.mtime.nsec or "")
+    )
   local hit = cache[path]
   if hit and hit.key == key then
     return hit.cfg, hit.err
